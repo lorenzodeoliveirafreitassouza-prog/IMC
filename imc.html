@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de IMC</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #111;
+            color: white;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background-color: #00ff88;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #00cc6a;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Calculadora de IMC</h1>
+
+    <input type="number" id="altura" placeholder="Altura (cm)">
+    <br>
+    <input type="number" id="peso" placeholder="Peso (kg)">
+    <br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            let altura = document.getElementById("altura").value;
+            let peso = document.getElementById("peso").value;
+
+            altura = altura / 100;
+
+            let imc = peso / (altura * altura);
+
+            let texto = "Seu IMC é " + imc.toFixed(2) + " - ";
+
+            if (imc <= 18.5) {
+                texto += "Abaixo do peso";
+            } else if (imc <= 24.9) {
+                texto += "Peso ideal";
+            } else if (imc <= 29.9) {
+                texto += "Sobrepeso";
+            } else {
+                texto += "Obesidade";
+            }
+
+            document.getElementById("resultado").innerText = texto;
+        }
+    </script>
+
+</body>
+</html>
